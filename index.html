@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>رفيق - تعارف وصداقة</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: #f3efff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      color: #29213d;
+    }
+
+    header {
+      background: #7545d9;
+      color: white;
+      padding: 25px;
+    }
+
+    .card {
+      background: white;
+      margin: 20px;
+      padding: 20px;
+      border-radius: 15px;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 10px;
+      box-sizing: border-box;
+    }
+
+    input {
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background: #7545d9;
+      color: white;
+      border: none;
+      font-size: 16px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>رفيق 💜</h1>
+  <p>تعارف وصداقة</p>
+</header>
+
+<div class="card">
+  <h2>مرحبًا بك</h2>
+  <p>أنشئ ملفك الشخصي</p>
+
+  <input id="name" placeholder="اسمك">
+  <input id="interest" placeholder="اهتماماتك">
+
+  <button onclick="register()">
+    إنشاء ملفي الشخصي
+  </button>
+</div>
+
+<div class="card">
+  <h2>ملفي الشخصي</h2>
+  <p id="profile">لم تنشئ ملفًا بعد</p>
+</div>
+
+<div class="card">
+  <h2>الأصدقاء</h2>
+  <p>ستظهر قائمة الأصدقاء هنا.</p>
+</div>
+
+<div class="card">
+  <h2>المحادثات</h2>
+  <p>ستظهر المحادثات هنا.</p>
+</div>
+
+<script>
+function register() {
+  let name = document.getElementById("name").value;
+  let interest = document.getElementById("interest").value;
+
+  if (!name || !interest) {
+    alert("أكمل جميع البيانات");
+    return;
+  }
+
+  document.getElementById("profile").innerText =
+    "الاسم: " + name +
+    "\nالاهتمامات: " + interest;
+
+  alert("تم إنشاء ملفك الشخصي");
+}
+</script>
+
+</body>
+</html>
