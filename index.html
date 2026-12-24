@@ -1,51 +1,74 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>رفيق - تعارف وصداقة</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <style>
-    body {
-      margin: 0;
-      background: #f3efff;
-      font-family: Arial, sans-serif;
-      text-align: center;
-      color: #29213d;
-    }
+<title>رفيق - تعارف وصداقة</title>
 
-    header {
-      background: #7545d9;
-      color: white;
-      padding: 25px;
-    }
+<style>
+body {
+  margin: 0;
+  background: #f3efff;
+  font-family: Arial;
+  text-align: center;
+  color: #29213d;
+}
 
-    .card {
-      background: white;
-      margin: 20px;
-      padding: 20px;
-      border-radius: 15px;
-    }
+header {
+  background: #7545d9;
+  color: white;
+  padding: 25px;
+}
 
-    input, button {
-      width: 100%;
-      padding: 12px;
-      margin: 8px 0;
-      border-radius: 10px;
-      box-sizing: border-box;
-    }
+.card {
+  background: white;
+  margin: 15px;
+  padding: 20px;
+  border-radius: 15px;
+}
 
-    input {
-      border: 1px solid #ccc;
-    }
+input, button {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 10px;
+  box-sizing: border-box;
+  font-size: 16px;
+}
 
-    button {
-      background: #7545d9;
-      color: white;
-      border: none;
-      font-size: 16px;
-    }
-  </style>
+input {
+  border: 1px solid #ccc;
+}
+
+button {
+  background: #7545d9;
+  color: white;
+  border: none;
+}
+
+button:active {
+  background: #5932ad;
+}
+
+#messages {
+  text-align: right;
+  max-height: 250px;
+  overflow: auto;
+}
+
+.message {
+  background: #eee6ff;
+  padding: 10px;
+  margin: 5px;
+  border-radius: 10px;
+}
+
+footer {
+  padding: 20px;
+  font-size: 13px;
+}
+</style>
 </head>
 
 <body>
@@ -56,48 +79,143 @@
 </header>
 
 <div class="card">
-  <h2>مرحبًا بك</h2>
-  <p>أنشئ ملفك الشخصي</p>
+  <h2>إنشاء ملفك الشخصي</h2>
 
   <input id="name" placeholder="اسمك">
   <input id="interest" placeholder="اهتماماتك">
 
   <button onclick="register()">
-    إنشاء ملفي الشخصي
+    حفظ ملفي الشخصي
   </button>
 </div>
 
 <div class="card">
   <h2>ملفي الشخصي</h2>
-  <p id="profile">لم تنشئ ملفًا بعد</p>
+
+  <p id="profile">
+    لم تنشئ ملفًا بعد
+  </p>
+
+  <button onclick="editProfile()">
+    تعديل الملف الشخصي
+  </button>
 </div>
 
 <div class="card">
   <h2>الأصدقاء</h2>
-  <p>ستظهر قائمة الأصدقاء هنا.</p>
+  <p>ستظهر قائمة أصدقائك هنا بعد ربط الحسابات.</p>
 </div>
 
 <div class="card">
-  <h2>المحادثات</h2>
-  <p>ستظهر المحادثات هنا.</p>
+  <h2>المحادثات التجريبية</h2>
+
+  <div id="messages"></div>
+
+  <input id="message" placeholder="اكتب رسالتك">
+
+  <button onclick="sendMessage()">
+    إرسال
+  </button>
 </div>
+
+<div class="card">
+  <h2>مكالمات الفيديو</h2>
+  <p>ستتاح بعد تطوير نظام الأصدقاء والمحادثات.</p>
+
+  <button disabled>
+    🔒 مكالمة فيديو
+  </button>
+</div>
+
+<footer>
+  رفيق 💜 للتعارف والصداقة
+</footer>
 
 <script>
 function register() {
-  let name = document.getElementById("name").value;
-  let interest = document.getElementById("interest").value;
+  let name = document.getElementById("name").value.trim();
+  let interest = document.getElementById("interest").value.trim();
 
   if (!name || !interest) {
     alert("أكمل جميع البيانات");
     return;
   }
 
+  localStorage.setItem("rafiq_name", name);
+  localStorage.setItem("rafiq_interest", interest);
+
+  showProfile(name, interest);
+
+  alert("تم حفظ ملفك الشخصي بنجاح 💜");
+}
+
+function showProfile(name, interest) {
   document.getElementById("profile").innerText =
     "الاسم: " + name +
     "\nالاهتمامات: " + interest;
-
-  alert("تم إنشاء ملفك الشخصي");
 }
+
+function editProfile() {
+  document.getElementById("name").focus();
+}
+
+function loadProfile() {
+  let name = localStorage.getItem("rafiq_name");
+  let interest = localStorage.getItem("rafiq_interest");
+
+  if (name && interest) {
+    document.getElementById("name").value = name;
+    document.getElementById("interest").value = interest;
+
+    showProfile(name, interest);
+  }
+}
+
+function sendMessage() {
+  let input = document.getElementById("message");
+  let message = input.value.trim();
+
+  if (!message) return;
+
+  let messages = JSON.parse(
+    localStorage.getItem("rafiq_messages") || "[]"
+  );
+
+  messages.push(message);
+
+  localStorage.setItem(
+    "rafiq_messages",
+    JSON.stringify(messages)
+  );
+
+  input.value = "";
+  loadMessages();
+}
+
+function loadMessages() {
+  let messages = JSON.parse(
+    localStorage.getItem("rafiq_messages") || "[]"
+  );
+
+  let container = document.getElementById("messages");
+  container.innerHTML = "";
+
+  messages.forEach(function(message) {
+    let item = document.createElement("div");
+
+    item.className = "message";
+    item.textContent = message;
+
+    container.appendChild(item);
+  });
+
+  container.scrollTop = container.scrollHeight;
+}
+
+window.addEventListener("DOMContentLoaded", function() {
+  loadProfile();
+  loadMessages();
+});
 </script>
 
 </body>
