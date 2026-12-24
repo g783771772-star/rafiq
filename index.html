@@ -1,289 +1,278 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رفيق — الملف الشخصي</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #8b5cf6;
+      --accent-hover: #7c3aed;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --border: #334155;
+    }
 
-<title>رفيق - تعارف وصداقة</title>
+    * { box-sizing: border-box; }
 
-<style>
-body {
-  margin: 0;
-  background: #f3efff;
-  font-family: Arial;
-  text-align: center;
-  color: #29213d;
-}
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
 
-header {
-  background: #7545d9;
-  color: white;
-  padding: 25px;
-}
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
 
-.card {
-  background: white;
-  margin: 15px;
-  padding: 20px;
-  border-radius: 15px;
-}
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+    }
 
-input, button {
-  width: 100%;
-  padding: 12px;
-  margin: 8px 0;
-  border-radius: 10px;
-  box-sizing: border-box;
-  font-size: 16px;
-}
+    p.sub {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
 
-input {
-  border: 1px solid #ccc;
-}
+    label {
+      display: block;
+      margin: 14px 0 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
 
-button {
-  background: #7545d9;
-  color: white;
-  border: none;
-}
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 1rem;
+      font-family: inherit;
+    }
 
-button:active {
-  background: #5932ad;
-}
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
 
-#messages {
-  text-align: right;
-  max-height: 250px;
-  overflow: auto;
-}
+    button {
+      margin-top: 18px;
+      width: 100%;
+      padding: 13px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
-.message {
-  background: #eee6ff;
-  padding: 10px;
-  margin: 5px;
-  border-radius: 10px;
-}
+    button:hover {
+      background: var(--accent-hover);
+    }
 
-footer {
-  padding: 20px;
-  font-size: 13px;
-}
-</style>
+    .status {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    .status.ok { border-color: var(--ok); color: #bbf7d0; }
+    .status.warn { border-color: var(--warn); color: #fde68a; }
+  </style>
 </head>
-
 <body>
+  <main class="card">
+    <h1>رفيق</h1>
+    <p class="sub">احفظ ملفك الشخصي محليًا في المتصفح ومزامنته سحابيًا.</p>
 
-<header>
-  <h1>رفيق 💜</h1>
-  <p>تعارف وصداقة</p>
-</header>
+    <form id="profileForm">
+      <label for="nameInput">الاسم</label>
+      <input id="nameInput" type="text" placeholder="اكتب اسمك" required />
 
-<div class="card">
-  <h2>إنشاء ملفك الشخصي</h2>
+      <label for="interestsInput">الاهتمامات</label>
+      <textarea id="interestsInput" placeholder="اكتب اهتماماتك..."></textarea>
 
-  <input id="name" placeholder="اسمك">
-  <input id="interest" placeholder="اهتماماتك">
+      <button type="submit" id="saveBtn">حفظ ملفي الشخصي</button>
+    </form>
 
-  <button onclick="register()">
-    حفظ ملفي الشخصي
-  </button>
-</div>
+    <div id="statusBox" class="status">جاري التحقق من الجلسة...</div>
+  </main>
 
-<div class="card">
-  <h2>ملفي الشخصي</h2>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-  <p id="profile">
-    لم تنشئ ملفًا بعد
-  </p>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDOsfhdUa8eDHMnE_Lp4PW4bLWWTZBifYw",
+      authDomain: "rafiq-69732.firebaseapp.com",
+      projectId: "rafiq-69732",
+      storageBucket: "rafiq-69732.firebasestorage.app",
+      messagingSenderId: "945788400411",
+      appId: "1:945788400411:web:aee1c66ffda5019c7bd9be",
+      measurementId: "G-JKBPDE2P3M"
+    };
 
-  <button onclick="editProfile()">
-    تعديل الملف الشخصي
-  </button>
-</div>
+    const LOCAL_KEY = "rafiq_profile_v1";
+    const COLLECTION_NAME = "users";
 
-<div class="card">
-  <h2>الأصدقاء</h2>
-  <p>ستظهر قائمة أصدقائك هنا بعد ربط الحسابات.</p>
-</div>
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
 
-<div class="card">
-  <h2>المحادثات التجريبية</h2>
+    const form = document.getElementById("profileForm");
+    const nameInput = document.getElementById("nameInput");
+    const interestsInput = document.getElementById("interestsInput");
+    const statusBox = document.getElementById("statusBox");
+    const saveBtn = document.getElementById("saveBtn");
 
-  <div id="messages"></div>
+    let currentUser = null;
 
-  <input id="message" placeholder="اكتب رسالتك">
-
-  <button onclick="sendMessage()">
-    إرسال
-  </button>
-</div>
-
-<div class="card">
-  <h2>مكالمات الفيديو</h2>
-  <p>ستتاح بعد تطوير نظام الأصدقاء والمحادثات.</p>
-
-  <button disabled>
-    🔒 مكالمة فيديو
-  </button>
-</div>
-
-<footer>
-  رفيق 💜 للتعارف والصداقة
-</footer>
-
-<script>
-function register() {
-  let name = document.getElementById("name").value.trim();
-  let interest = document.getElementById("interest").value.trim();
-
-  if (!name || !interest) {
-    alert("أكمل جميع البيانات");
-    return;
-  }
-
-  localStorage.setItem("rafiq_name", name);
-  localStorage.setItem("rafiq_interest", interest);
-
-  showProfile(name, interest);
-
-  if (typeof window.saveRafiqProfile === "function") {
-    window.saveRafiqProfile(name, interest)
-      .then(() => alert("تم حفظ ملفك الشخصي محليًا وفي السحابة 💜"))
-      .catch((err) => {
-        console.error(err);
-        alert("تم الحفظ في المتصفح، وتعذر الحفظ السحابي حاليًا");
-      });
-  } else {
-    alert("تم حفظ ملفك الشخصي بنجاح 💜");
-  }
-}
-
-function showProfile(name, interest) {
-  document.getElementById("profile").innerText =
-    "الاسم: " + name +
-    "\nالاهتمامات: " + interest;
-}
-
-window.renderRafiqProfile = function(data) {
-  const name = data["الاسم"] || "";
-  const interest = data["الاهتمامات"] || "";
-  if (name || interest) {
-    localStorage.setItem("rafiq_name", name);
-    localStorage.setItem("rafiq_interest", interest);
-    document.getElementById("name").value = name;
-    document.getElementById("interest").value = interest;
-    showProfile(name, interest);
-  }
-};
-
-function editProfile() {
-  document.getElementById("name").focus();
-}
-
-function loadProfile() {
-  let name = localStorage.getItem("rafiq_name");
-  let interest = localStorage.getItem("rafiq_interest");
-
-  if (name && interest) {
-    document.getElementById("name").value = name;
-    document.getElementById("interest").value = interest;
-
-    showProfile(name, interest);
-  }
-}
-
-function sendMessage() {
-  let input = document.getElementById("message");
-  let message = input.value.trim();
-
-  if (!message) return;
-
-  let messages = JSON.parse(
-    localStorage.getItem("rafiq_messages") || "[]"
-  );
-
-  messages.push(message);
-
-  localStorage.setItem(
-    "rafiq_messages",
-    JSON.stringify(messages)
-  );
-
-  input.value = "";
-  loadMessages();
-}
-
-function loadMessages() {
-  let messages = JSON.parse(
-    localStorage.getItem("rafiq_messages") || "[]"
-  );
-
-  let container = document.getElementById("messages");
-  container.innerHTML = "";
-
-  messages.forEach(function(message) {
-    let item = document.createElement("div");
-
-    item.className = "message";
-    item.textContent = message;
-
-    container.appendChild(item);
-  });
-
-  container.scrollTop = container.scrollHeight;
-}
-
-window.addEventListener("DOMContentLoaded", function() {
-  loadProfile();
-  loadMessages();
-});
-</script>
-
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-  import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-  const firebaseConfig = {
-    apiKey: "YOUR_API_KEY",
-    authDomain: "YOUR_PROJECT.firebaseapp.com",
-    projectId: "YOUR_PROJECT_ID",
-    storageBucket: "YOUR_PROJECT.appspot.com",
-    messagingSenderId: "YOUR_SENDER_ID",
-    appId: "YOUR_APP_ID"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  signInAnonymously(auth).catch((err) => console.error("فشل تسجيل الدخول:", err));
-
-  window.saveRafiqProfile = async function (nameValue, interestsValue) {
-    let user = auth.currentUser;
-    if (!user) {
-      const cred = await signInAnonymously(auth);
-      user = cred.user;
+    function setStatus(message, type = "") {
+      statusBox.textContent = message;
+      statusBox.className = `status ${type}`.trim();
     }
-    await setDoc(
-      doc(db, "users", user.uid),
-      {
-        الاسم: nameValue.trim(),
-        الاهتمامات: interestsValue.trim(),
-        updatedAt: new Date().toISOString()
-      },
-      { merge: true }
-    );
-  };
 
-  onAuthStateChanged(auth, async (user) => {
-    if (!user) return;
-    const snap = await getDoc(doc(db, "users", user.uid));
-    if (snap.exists() && typeof window.renderRafiqProfile === "function") {
-      window.renderRafiqProfile(snap.data());
+    function saveLocal(profile) {
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(profile));
     }
-  });
-</script>
 
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(LOCAL_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function fillForm(profile) {
+      if (!profile) return;
+      if (typeof profile.name === "string") nameInput.value = profile.name;
+      if (typeof profile.interests === "string") interestsInput.value = profile.interests;
+    }
+
+    async function ensureAnonymousUser() {
+      if (auth.currentUser) return auth.currentUser;
+      const credential = await signInAnonymously(auth);
+      return credential.user;
+    }
+
+    async function loadCloudProfile(uid) {
+      const ref = doc(db, COLLECTION_NAME, uid);
+      const snap = await getDoc(ref);
+      return snap.exists() ? snap.data() : null;
+    }
+
+    async function saveCloudProfile(uid, profile) {
+      const ref = doc(db, COLLECTION_NAME, uid);
+      await setDoc(
+        ref,
+        {
+          name: profile.name,
+          interests: profile.interests,
+          updatedAt: serverTimestamp()
+        },
+        { merge: true }
+      );
+    }
+
+    fillForm(loadLocal());
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) return;
+      currentUser = user;
+      try {
+        const cloudProfile = await loadCloudProfile(user.uid);
+        if (cloudProfile) {
+          fillForm(cloudProfile);
+          saveLocal(cloudProfile);
+          setStatus("تمت المزامنة مع السحابة بنجاح.", "ok");
+        } else {
+          setStatus("جاهز للحفظ المحلي والسحابي.", "ok");
+        }
+      } catch (err) {
+        console.error("Cloud load error:", err);
+        setStatus(
+          `تم تحميل النسخة المحلية، وتعذر جلب البيانات من السحابة.\nالسبب: ${err.code || err.message || err}`,
+          "warn"
+        );
+      }
+    });
+
+    try {
+      await ensureAnonymousUser();
+    } catch (err) {
+      console.error("Auth error:", err);
+      setStatus(
+        `تعذر تسجيل الدخول المجهول.\nالسبب: ${err.code || err.message || err}`,
+        "warn"
+      );
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      saveBtn.disabled = true;
+
+      const profile = {
+        name: nameInput.value.trim(),
+        interests: interestsInput.value.trim()
+      };
+
+      saveLocal(profile);
+
+      try {
+        const user = currentUser || (await ensureAnonymousUser());
+        currentUser = user;
+        await saveCloudProfile(user.uid, profile);
+        setStatus("تم حفظ ملفك الشخصي محليًا وفي السحابة 💜", "ok");
+      } catch (err) {
+        console.error("Cloud save error:", err);
+        setStatus(
+          `تم الحفظ في المتصفح، وتعذر الحفظ في السحابي.\nالسبب: ${err.code || err.message || err}`,
+          "warn"
+        );
+      } finally {
+        saveBtn.disabled = false;
+      }
+    });
+  </script>
 </body>
 </html>
