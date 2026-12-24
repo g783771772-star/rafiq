@@ -266,7 +266,7 @@ window.addEventListener("DOMContentLoaded", function() {
       user = cred.user;
     }
     await setDoc(
-      doc(db, "المستخدمون", user.uid),
+      doc(db, "users", user.uid),
       {
         الاسم: nameValue.trim(),
         الاهتمامات: interestsValue.trim(),
@@ -278,7 +278,7 @@ window.addEventListener("DOMContentLoaded", function() {
 
   onAuthStateChanged(auth, async (user) => {
     if (!user) return;
-    const snap = await getDoc(doc(db, "المستخدمون", user.uid));
+    const snap = await getDoc(doc(db, "users", user.uid));
     if (snap.exists() && typeof window.renderRafiqProfile === "function") {
       window.renderRafiqProfile(snap.data());
     }
