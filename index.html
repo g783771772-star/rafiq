@@ -15,12 +15,12 @@
       margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
       background: var(--bg); color: var(--text); min-height: 100vh; padding: 14px 14px 92px;
     }
-    .app { width: 100%; max-width: 560px; margin: 0 auto; }
-    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .app { width: 100%; max-width: 600px; margin: 0 auto; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 8px; }
     .brand { font-size: 1.4rem; font-weight: 800; margin: 0; }
     .sync-pill {
-      font-size: 0.78rem; padding: 5px 10px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--card); color: var(--muted);
+      font-size: 0.76rem; padding: 5px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--card); color: var(--muted); white-space: nowrap;
     }
     .sync-pill.ok { border-color: var(--ok); color: #bbf7d0; }
     .sync-pill.warn { border-color: var(--warn); color: #fde68a; }
@@ -30,38 +30,46 @@
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
       padding: 16px; margin-bottom: 14px; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
     }
-    h2 { margin: 0 0 8px; font-size: 1.12rem; }
+    h2 { margin: 0 0 6px; font-size: 1.12rem; }
+    h3 { margin: 0 0 8px; font-size: 1rem; }
     p.sub { margin: 0 0 12px; color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
-    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .stat-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-align: center; }
-    .stat-num { font-size: 1.5rem; font-weight: 800; color: #c4b5fd; }
-    .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
-    label { display: block; margin: 12px 0 6px; font-weight: 600; font-size: 0.92rem; }
-    input, textarea {
-      width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--card-2); color: var(--text); font-size: 0.95rem; font-family: inherit;
+    .stat-num { font-size: 1.45rem; font-weight: 800; color: #c4b5fd; }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+    label { display: block; margin: 10px 0 5px; font-weight: 600; font-size: 0.9rem; }
+    input, textarea, select {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--text); font-size: 0.93rem; font-family: inherit;
     }
-    textarea { min-height: 92px; resize: vertical; }
+    textarea { min-height: 84px; resize: vertical; }
     .btn {
-      margin-top: 10px; width: 100%; padding: 11px; border: 0; border-radius: 12px;
-      background: var(--accent); color: #fff; font-size: 0.94rem; font-weight: 700; cursor: pointer;
+      margin-top: 8px; width: 100%; padding: 10px 12px; border: 0; border-radius: 12px;
+      background: var(--accent); color: #fff; font-size: 0.92rem; font-weight: 700; cursor: pointer;
     }
     .btn:hover { background: var(--accent-hover); }
-    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn.secondary { background: #334155; }
     .btn.danger { background: var(--danger); }
     .btn.ok { background: #16a34a; }
-    .row { display: flex; gap: 8px; align-items: center; }
-    .row .btn { margin-top: 0; width: auto; padding: 10px 14px; white-space: nowrap; }
-    .list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .btn.sm { width: auto; margin-top: 0; padding: 7px 11px; font-size: 0.82rem; border-radius: 9px; }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .row .grow { flex: 1; min-width: 160px; }
+    .list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
     .item {
       background: var(--card-2); border: 1px solid var(--border); border-radius: 12px;
       padding: 12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
     }
     .item-main { display: flex; align-items: flex-start; gap: 10px; flex: 1; min-width: 0; }
-    .item-text { word-break: break-word; line-height: 1.45; font-size: 0.94rem; }
+    .item-text { word-break: break-word; line-height: 1.45; font-size: 0.92rem; }
     .item-text.done { text-decoration: line-through; color: var(--muted); }
-    .item-date { font-size: 0.74rem; color: var(--muted); margin-top: 4px; }
+    .item-meta { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
+    .badge {
+      display: inline-block; font-size: 0.72rem; padding: 2px 8px; border-radius: 999px;
+      background: rgba(139, 92, 246, 0.2); color: #ddd6fe; border: 1px solid rgba(139, 92, 246, 0.4);
+      margin-inline-end: 6px;
+    }
+    .badge.live { background: rgba(239, 68, 68, 0.22); color: #fca5a5; border-color: var(--danger); }
     .icon-btn {
       background: transparent; border: 1px solid var(--border); color: var(--muted);
       border-radius: 8px; padding: 5px 8px; cursor: pointer; font-size: 0.8rem;
@@ -73,52 +81,56 @@
       align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; font-size: 0.78rem;
     }
     .check-btn.done { background: var(--ok); border-color: var(--ok); }
-    .empty { color: var(--muted); font-size: 0.9rem; text-align: center; padding: 14px 8px; }
+    .empty { color: var(--muted); font-size: 0.88rem; text-align: center; padding: 14px 8px; }
     .status {
-      margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--card-2);
-      border: 1px solid var(--border); font-size: 0.86rem; line-height: 1.5; white-space: pre-wrap;
+      margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--card-2);
+      border: 1px solid var(--border); font-size: 0.84rem; line-height: 1.5; white-space: pre-wrap;
     }
     .status.ok { border-color: var(--ok); color: #bbf7d0; }
     .status.warn { border-color: var(--warn); color: #fde68a; }
 
-    /* الدردشة والفيديو */
     .chat-box {
       background: var(--card-2); border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px; height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
-      margin: 12px 0;
+      padding: 12px; height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
+      margin: 10px 0;
     }
     .msg {
-      max-width: 86%; padding: 9px 12px; border-radius: 12px; font-size: 0.92rem; line-height: 1.45;
+      max-width: 85%; padding: 9px 12px; border-radius: 12px; font-size: 0.9rem; line-height: 1.45;
       background: #1e293b; border: 1px solid var(--border); align-self: flex-start;
     }
-    .msg.mine {
-      background: rgba(139, 92, 246, 0.25); border-color: var(--accent); align-self: flex-end;
-    }
-    .msg-meta { font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    .msg.mine { background: rgba(139, 92, 246, 0.25); border-color: var(--accent); align-self: flex-end; }
+    .msg-meta { font-size: 0.7rem; color: var(--muted); margin-bottom: 4px; }
     .msg img { max-width: 100%; border-radius: 8px; margin-top: 4px; display: block; }
     .msg audio { width: 100%; max-width: 240px; height: 34px; margin-top: 4px; }
-    .chat-tools { display: flex; gap: 6px; margin-top: 8px; }
-    .chat-tools .btn { margin-top: 0; font-size: 0.84rem; padding: 9px 8px; }
-    .video-wrap {
-      margin-top: 10px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border);
-      background: #000; display: none;
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.86); z-index: 50;
+      display: none; align-items: center; justify-content: center; padding: 14px;
     }
-    .video-wrap.open { display: block; }
-    .video-wrap iframe { width: 100%; height: 360px; border: 0; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 560px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 16px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .video-frame { width: 100%; height: 320px; border: 0; border-radius: 12px; background: #000; }
+    .icebreaker {
+      background: var(--card-2); border: 1px dashed var(--accent); border-radius: 12px;
+      padding: 10px 12px; margin: 10px 0; font-size: 0.88rem; color: #ede9fe;
+    }
 
     .nav {
       position: fixed; bottom: 0; left: 0; right: 0; background: rgba(15, 23, 42, 0.96);
       border-top: 1px solid var(--border); backdrop-filter: blur(8px);
-      display: flex; justify-content: center; padding: 8px 6px;
+      display: flex; justify-content: center; padding: 8px 6px; z-index: 20;
     }
-    .nav-inner { width: 100%; max-width: 560px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    .nav-inner { width: 100%; max-width: 600px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
     .nav-btn {
       background: transparent; border: 0; color: var(--muted); border-radius: 10px;
-      padding: 7px 2px; font-family: inherit; font-size: 0.72rem; font-weight: 600;
+      padding: 7px 2px; font-family: inherit; font-size: 0.7rem; font-weight: 600;
       cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
     }
     .nav-btn.active { background: rgba(139, 92, 246, 0.18); color: #ddd6fe; }
-    .nav-ico { font-size: 1.08rem; }
+    .nav-ico { font-size: 1.05rem; }
   </style>
 </head>
 <body>
@@ -132,104 +144,193 @@
     <section id="page-home" class="page active">
       <div class="card">
         <h2 id="welcomeTitle">أهلاً بك في رفيق 👋</h2>
-        <p id="welcomeSub" class="sub">مساحتك الشخصية للمهام والملاحظات والتواصل الفوري.</p>
-        <div class="stats">
+        <p id="welcomeSub" class="sub">مساحتك للتعارف العالمي، الرسائل الخاصة، مكالمات الفيديو، والمهام.</p>
+        <div class="grid-2">
           <div class="stat-box"><div id="statTasksDone" class="stat-num">0 / 0</div><div class="stat-label">المهام المنجزة</div></div>
           <div class="stat-box"><div id="statNotesCount" class="stat-num">0</div><div class="stat-label">الملاحظات المحفوظة</div></div>
         </div>
       </div>
       <div class="card">
-        <h2>اختصارات سريعة</h2>
-        <p class="sub">انتقل مباشرة للمهام أو ادخل غرفة الدردشة والفيديو.</p>
+        <h2>ابدأ بسرعة</h2>
         <div class="row">
-          <button type="button" class="btn" style="flex:1" data-goto="chat">💬 الدردشة والفيديو</button>
-          <button type="button" class="btn secondary" style="flex:1" data-goto="tasks">+ مهمة جديدة</button>
+          <button type="button" class="btn grow" data-goto="discover">🌍 استكشاف ولايف</button>
+          <button type="button" class="btn secondary grow" data-goto="dm">✉️ رسائلي الخاصة</button>
         </div>
       </div>
     </section>
 
-    <!-- المهام -->
-    <section id="page-tasks" class="page">
+    <!-- الاستكشاف والبث المباشر -->
+    <section id="page-discover" class="page">
       <div class="card">
-        <h2>المهام والأهداف</h2>
-        <p class="sub">تُحفظ تلقائياً في جهازك وفي السحابة.</p>
-        <form id="taskForm" class="row">
-          <input id="taskInput" type="text" placeholder="اكتب مهمة أو هدف..." required />
-          <button type="submit" class="btn">إضافة</button>
-        </form>
-        <div id="tasksList" class="list"></div>
+        <h2>بث مباشر (Live)</h2>
+        <p class="sub">افتح بثك المباشر أو ادخل لايفات الآخرين واطلب الصعود كضيف.</p>
+        <div class="row">
+          <input id="liveTitleInput" class="grow" type="text" placeholder="عنوان البث المباشر..." />
+          <button type="button" id="toggleLiveBtn" class="btn ok sm">🔴 بدء لايف</button>
+        </div>
+        <div id="livesList" class="list"></div>
+      </div>
+
+      <div class="card">
+        <h2>أشخاص متصلون للتعارف</h2>
+        <div class="row">
+          <select id="genderFilter" class="grow">
+            <option value="all">الكل</option>
+            <option value="female">إناث</option>
+            <option value="male">ذكور</option>
+          </select>
+          <input id="countryFilter" class="grow" type="text" placeholder="فلترة بالدولة..." />
+        </div>
+        <div id="usersList" class="list"></div>
       </div>
     </section>
 
-    <!-- الملاحظات -->
-    <section id="page-notes" class="page">
+    <!-- الرسائل الخاصة 1-on-1 -->
+    <section id="page-dm" class="page">
+      <div class="card">
+        <h2>الرسائل الخاصة</h2>
+        <div id="inboxList" class="list"></div>
+      </div>
+
+      <div id="dmThreadCard" class="card" style="display:none;">
+        <div class="row" style="justify-content:space-between;">
+          <div>
+            <h3 id="dmPeerName">محادثة خاصة</h3>
+            <div id="dmTypingIndicator" class="item-meta"></div>
+          </div>
+          <div class="row">
+            <button type="button" id="dmVideoBtn" class="btn ok sm">🎥 فيديو 1-on-1</button>
+            <button type="button" id="dmBlockBtn" class="btn danger sm">حظر</button>
+          </div>
+        </div>
+
+        <div id="dmBox" class="chat-box"></div>
+
+        <div class="row" style="margin-bottom:8px;">
+          <button type="button" id="dmImgBtn" class="btn secondary sm">🖼️ صورة</button>
+          <button type="button" id="dmRecBtn" class="btn secondary sm">🎤 صوت</button>
+          <input id="dmImgInput" type="file" accept="image/*" hidden />
+        </div>
+
+        <form id="dmForm" class="row">
+          <input id="dmInput" class="grow" type="text" placeholder="اكتب رسالة خاصة..." />
+          <button type="submit" class="btn sm">إرسال</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- المهام والملاحظات -->
+    <section id="page-tasks" class="page">
+      <div class="card">
+        <h2>المهام والأهداف</h2>
+        <form id="taskForm" class="row">
+          <input id="taskInput" class="grow" type="text" placeholder="اكتب مهمة أو هدف..." required />
+          <button type="submit" class="btn sm">إضافة</button>
+        </form>
+        <div id="tasksList" class="list"></div>
+      </div>
       <div class="card">
         <h2>الملاحظات واليوميات</h2>
-        <p class="sub">دوّن أفكارك أو ما أنجزته اليوم.</p>
         <form id="noteForm">
-          <textarea id="noteInput" placeholder="اكتب ملاحظتك هنا..." required></textarea>
+          <textarea id="noteInput" placeholder="اكتب ملاحظتك أو انطباعك بعد مكالمة..." required></textarea>
           <button type="submit" class="btn">حفظ الملاحظة</button>
         </form>
         <div id="notesList" class="list"></div>
       </div>
     </section>
 
-    <!-- الدردشة والفيديو والصوت والصور -->
-    <section id="page-chat" class="page">
-      <div class="card">
-        <h2>الدردشة والمكالمات</h2>
-        <p class="sub">شارك كود الغرفة مع من تريد للتراسل وإرسال الصور والصوت ومكالمات الفيديو.</p>
-        <div class="row">
-          <input id="roomInput" type="text" value="rafiq-1" placeholder="كود الغرفة" />
-          <button type="button" id="joinRoomBtn" class="btn secondary">دخول</button>
-        </div>
-
-        <div class="chat-tools">
-          <button type="button" id="videoToggleBtn" class="btn ok">🎥 اتصال فيديو</button>
-          <button type="button" id="recordBtn" class="btn secondary">🎤 تسجيل صوتي</button>
-          <button type="button" id="imageBtn" class="btn secondary">🖼️ صورة</button>
-          <input id="imageFileInput" type="file" accept="image/*" hidden />
-        </div>
-
-        <div id="videoWrap" class="video-wrap">
-          <iframe id="videoFrame" allow="camera; microphone; fullscreen; display-capture; autoplay"></iframe>
-        </div>
-
-        <div id="chatBox" class="chat-box">
-          <div class="empty">جاري تحميل الرسائل...</div>
-        </div>
-
-        <form id="chatForm" class="row">
-          <input id="chatInput" type="text" placeholder="اكتب رسالة..." />
-          <button type="submit" class="btn">إرسال</button>
-        </form>
-        <div id="chatStatus" class="status" style="display:none;"></div>
-      </div>
-    </section>
-
     <!-- الملف الشخصي -->
     <section id="page-profile" class="page">
       <div class="card">
-        <h2>الملف الشخصي</h2>
-        <p class="sub">اسمك هنا يظهر تلقائياً في الدردشة والمكالمات.</p>
+        <h2>بطاقة التعارف والملف الشخصي</h2>
         <form id="profileForm">
           <label for="nameInput">الاسم</label>
-          <input id="nameInput" type="text" placeholder="اكتب اسمك" required />
+          <input id="nameInput" type="text" required />
+          <div class="grid-2">
+            <div>
+              <label for="genderInput">النوع</label>
+              <select id="genderInput">
+                <option value="unspecified">غير محدد</option>
+                <option value="male">ذكر</option>
+                <option value="female">أنثى</option>
+              </select>
+            </div>
+            <div>
+              <label for="ageInput">العمر</label>
+              <input id="ageInput" type="number" min="18" max="99" placeholder="18+" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label for="countryInput">الدولة</label>
+              <input id="countryInput" type="text" placeholder="مثال: اليمن، مصر..." />
+            </div>
+            <div>
+              <label for="langInput">اللغة</label>
+              <input id="langInput" type="text" placeholder="العربية، English" />
+            </div>
+          </div>
           <label for="interestsInput">الاهتمامات</label>
           <textarea id="interestsInput" placeholder="اكتب اهتماماتك..."></textarea>
-          <button type="submit" id="saveProfileBtn" class="btn">حفظ ملفي الشخصي</button>
+          <button type="submit" id="saveProfileBtn" class="btn">حفظ البطاقة والمزامنة</button>
         </form>
         <div id="statusBox" class="status">جاري التحقق من الجلسة...</div>
       </div>
     </section>
   </div>
 
+  <!-- نافذة مكالمة الفيديو 1-on-1 / الرنين -->
+  <div id="callModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="row" style="justify-content:space-between;">
+        <div>
+          <h3 id="callTitle">مكالمة فيديو</h3>
+          <div id="callStatusText" class="item-meta">جاري الاتصال...</div>
+        </div>
+        <span id="callTimer" class="badge">00:00</span>
+      </div>
+
+      <div id="incomingActions" class="row" style="margin:12px 0; display:none;">
+        <button type="button" id="acceptCallBtn" class="btn ok grow">قبول المكالمة</button>
+        <button type="button" id="rejectCallBtn" class="btn danger grow">رفض</button>
+      </div>
+
+      <div id="icebreakerBox" class="icebreaker">سؤال تعارف: لو سافرت غداً لأي دولة في العالم، ماذا ستختار ولماذا؟</div>
+      <iframe id="callFrame" class="video-frame" allow="camera; microphone; fullscreen; display-capture; autoplay" style="display:none;"></iframe>
+
+      <div class="row" style="margin-top:10px;">
+        <button type="button" id="nextIceBtn" class="btn secondary sm">سؤال جديد</button>
+        <button type="button" id="endCallBtn" class="btn danger grow">إنهاء المكالمة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة مشاهدة اللايف -->
+  <div id="liveModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="row" style="justify-content:space-between;">
+        <h3 id="liveModalTitle">بث مباشر</h3>
+        <button type="button" id="closeLiveModalBtn" class="icon-btn">إغلاق</button>
+      </div>
+      <iframe id="liveFrame" class="video-frame" allow="camera; microphone; fullscreen; display-capture; autoplay"></iframe>
+      <div class="row" style="margin-top:8px;">
+        <button type="button" id="requestGuestBtn" class="btn secondary sm">🙋 طلب صعود ضيف</button>
+        <span id="guestStatusText" class="item-meta"></span>
+      </div>
+      <div id="liveCommentsBox" class="chat-box" style="height:150px;"></div>
+      <form id="liveCommentForm" class="row">
+        <input id="liveCommentInput" class="grow" type="text" placeholder="اكتب تعليقاً في اللايف..." />
+        <button type="submit" class="btn sm">إرسال</button>
+      </form>
+    </div>
+  </div>
+
   <nav class="nav" aria-label="التنقل الرئيسي">
     <div class="nav-inner">
       <button type="button" class="nav-btn active" data-page="home"><span class="nav-ico">🏠</span><span>الرئيسية</span></button>
-      <button type="button" class="nav-btn" data-page="tasks"><span class="nav-ico">✅</span><span>المهام</span></button>
-      <button type="button" class="nav-btn" data-page="notes"><span class="nav-ico">📝</span><span>الملاحظات</span></button>
-      <button type="button" class="nav-btn" data-page="chat"><span class="nav-ico">💬</span><span>الدردشة</span></button>
+      <button type="button" class="nav-btn" data-page="discover"><span class="nav-ico">🌍</span><span>استكشاف</span></button>
+      <button type="button" class="nav-btn" data-page="dm"><span class="nav-ico">✉️</span><span>الخاص</span></button>
+      <button type="button" class="nav-btn" data-page="tasks"><span class="nav-ico">✅</span><span>مهامي</span></button>
       <button type="button" class="nav-btn" data-page="profile"><span class="nav-ico">👤</span><span>حسابي</span></button>
     </div>
   </nav>
@@ -238,7 +339,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import {
-      getFirestore, doc, getDoc, setDoc, addDoc, collection,
+      getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, collection,
       query, orderBy, limit, onSnapshot, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
@@ -252,331 +353,291 @@
       measurementId: "G-JKBPDE2P3M"
     };
 
-    const LOCAL_KEY = "rafiq_data_v2";
-    const LEGACY_LOCAL_KEY = "rafiq_profile_v1";
-    const COLLECTION_NAME = "users";
-
+    const LOCAL_KEY = "rafiq_data_v3";
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
     let currentUser = null;
-    let currentRoom = "rafiq-1";
-    let unsubscribeChat = null;
+    let state = { name: "", gender: "unspecified", age: "", country: "", lang: "العربية", interests: "", tasks: [], notes: [], blocked: [] };
+    let allUsers = [];
+    let activeChatPeer = null;
+    let activeChatId = null;
+    let unsubDm = null;
+    let unsubInbox = null;
+    let unsubIncomingCall = null;
+    let unsubActiveCall = null;
+    let unsubLiveComments = null;
+    let currentCallId = null;
+    let currentLiveHostUid = null;
+    let isHostingLive = false;
+    let callTimerInterval = null;
+    let callSeconds = 0;
     let mediaRecorder = null;
     let audioChunks = [];
     let isRecording = false;
-    let state = { name: "", interests: "", tasks: [], notes: [] };
 
-    const syncPill = document.getElementById("syncPill");
-    const statusBox = document.getElementById("statusBox");
-    const chatStatus = document.getElementById("chatStatus");
-    const welcomeTitle = document.getElementById("welcomeTitle");
-    const welcomeSub = document.getElementById("welcomeSub");
-    const statTasksDone = document.getElementById("statTasksDone");
-    const statNotesCount = document.getElementById("statNotesCount");
-    const taskForm = document.getElementById("taskForm");
-    const taskInput = document.getElementById("taskInput");
-    const tasksList = document.getElementById("tasksList");
-    const noteForm = document.getElementById("noteForm");
-    const noteInput = document.getElementById("noteInput");
-    const notesList = document.getElementById("notesList");
-    const profileForm = document.getElementById("profileForm");
-    const nameInput = document.getElementById("nameInput");
-    const interestsInput = document.getElementById("interestsInput");
-    const saveProfileBtn = document.getElementById("saveProfileBtn");
+    const ICEBREAKERS = [
+      "لو سافرت غداً لأي دولة في العالم، ماذا ستختار ولماذا؟",
+      "ما أكثر مهارة أو عادة تحاول إتقانها هذه الفترة؟",
+      "أغنية أو فيلم أو كتاب ترك أثراً فيك مؤخراً؟",
+      "هل تفضّل الصباح الهادئ أم السهر والنقاش الطويل؟"
+    ];
 
-    const roomInput = document.getElementById("roomInput");
-    const joinRoomBtn = document.getElementById("joinRoomBtn");
-    const videoToggleBtn = document.getElementById("videoToggleBtn");
-    const videoWrap = document.getElementById("videoWrap");
-    const videoFrame = document.getElementById("videoFrame");
-    const recordBtn = document.getElementById("recordBtn");
-    const imageBtn = document.getElementById("imageBtn");
-    const imageFileInput = document.getElementById("imageFileInput");
-    const chatBox = document.getElementById("chatBox");
-    const chatForm = document.getElementById("chatForm");
-    const chatInput = document.getElementById("chatInput");
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => { const d = document.createElement("div"); d.textContent = String(s ?? ""); return d.innerHTML; };
+    const chatIdFor = (a, b) => `dm_${[a, b].sort().join("_")}`;
 
-    function setSyncUI(text, type = "") {
-      syncPill.textContent = text;
-      syncPill.className = `sync-pill ${type}`.trim();
-    }
-    function setStatus(message, type = "") {
-      statusBox.textContent = message;
-      statusBox.className = `status ${type}`.trim();
-    }
-    function setChatStatus(message, type = "") {
-      if (!message) { chatStatus.style.display = "none"; return; }
-      chatStatus.style.display = "block";
-      chatStatus.textContent = message;
-      chatStatus.className = `status ${type}`.trim();
-    }
+    function setSyncUI(text, type = "") { $("syncPill").textContent = text; $("syncPill").className = `sync-pill ${type}`.trim(); }
+    function setStatus(msg, type = "") { $("statusBox").textContent = msg; $("statusBox").className = `status ${type}`.trim(); }
     function saveLocal() { localStorage.setItem(LOCAL_KEY, JSON.stringify(state)); }
     function loadLocal() {
       try {
         const raw = localStorage.getItem(LOCAL_KEY);
-        if (raw) {
-          const p = JSON.parse(raw);
-          state = {
-            name: typeof p.name === "string" ? p.name : "",
-            interests: typeof p.interests === "string" ? p.interests : "",
-            tasks: Array.isArray(p.tasks) ? p.tasks : [],
-            notes: Array.isArray(p.notes) ? p.notes : []
-          };
-          return;
-        }
-        const legacyRaw = localStorage.getItem(LEGACY_LOCAL_KEY);
-        if (legacyRaw) {
-          const l = JSON.parse(legacyRaw);
-          state.name = typeof l.name === "string" ? l.name : "";
-          state.interests = typeof l.interests === "string" ? l.interests : "";
-        }
+        if (raw) state = { ...state, ...JSON.parse(raw) };
       } catch {}
     }
 
-    function switchPage(pageName) {
-      document.querySelectorAll(".page").forEach((el) => el.classList.toggle("active", el.id === `page-${pageName}`));
-      document.querySelectorAll(".nav-btn").forEach((btn) => btn.classList.toggle("active", btn.dataset.page === pageName));
-      if (pageName === "chat" && currentUser && !unsubscribeChat) {
-        listenToRoom(currentRoom);
-      }
+    function switchPage(page) {
+      document.querySelectorAll(".page").forEach((el) => el.classList.toggle("active", el.id === `page-${page}`));
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.page === page));
     }
-    document.querySelectorAll(".nav-btn").forEach((btn) => btn.addEventListener("click", () => switchPage(btn.dataset.page)));
-    document.querySelectorAll("[data-goto]").forEach((btn) => btn.addEventListener("click", () => switchPage(btn.dataset.goto)));
-
-    function escapeHtml(str) {
-      const div = document.createElement("div");
-      div.textContent = String(str ?? "");
-      return div.innerHTML;
-    }
+    document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => switchPage(b.dataset.page)));
+    document.querySelectorAll("[data-goto]").forEach((b) => b.addEventListener("click", () => switchPage(b.dataset.goto)));
 
     function render() {
-      welcomeTitle.textContent = state.name ? `أهلاً بك يا ${state.name} 👋` : "أهلاً بك في رفيق 👋";
-      welcomeSub.textContent = state.interests ? `اهتماماتك: ${state.interests}` : "مساحتك الشخصية للمهام والملاحظات والتواصل الفوري.";
-      const doneCount = state.tasks.filter((t) => t.done).length;
-      statTasksDone.textContent = `${doneCount} / ${state.tasks.length}`;
-      statNotesCount.textContent = String(state.notes.length);
-      nameInput.value = state.name;
-      interestsInput.value = state.interests;
+      $("welcomeTitle").textContent = state.name ? `أهلاً بك يا ${state.name} 👋` : "أهلاً بك في رفيق 👋";
+      $("welcomeSub").textContent = state.interests ? `اهتماماتك: ${state.interests}` : "أكمل بطاقة التعارف في حسابي ليراك الآخرون.";
+      const done = state.tasks.filter((t) => t.done).length;
+      $("statTasksDone").textContent = `${done} / ${state.tasks.length}`;
+      $("statNotesCount").textContent = String(state.notes.length);
+      $("nameInput").value = state.name;
+      $("genderInput").value = state.gender;
+      $("ageInput").value = state.age;
+      $("countryInput").value = state.country;
+      $("langInput").value = state.lang;
+      $("interestsInput").value = state.interests;
 
-      tasksList.innerHTML = state.tasks.length === 0
-        ? `<div class="empty">لا توجد مهام بعد. أضف أول مهمة لك!</div>`
-        : state.tasks.map((t) => `
-          <div class="item">
-            <div class="item-main">
-              <button type="button" class="check-btn ${t.done ? "done" : ""}" data-toggle-task="${t.id}">${t.done ? "✓" : ""}</button>
-              <div class="item-text ${t.done ? "done" : ""}">${escapeHtml(t.text)}</div>
-            </div>
-            <button type="button" class="icon-btn" data-del-task="${t.id}">حذف</button>
-          </div>`).join("");
+      $("tasksList").innerHTML = state.tasks.length ? state.tasks.map((t) => `
+        <div class="item">
+          <div class="item-main">
+            <button type="button" class="check-btn ${t.done ? "done" : ""}" data-toggle-task="${t.id}">${t.done ? "✓" : ""}</button>
+            <div class="item-text ${t.done ? "done" : ""}">${esc(t.text)}</div>
+          </div>
+          <button type="button" class="icon-btn" data-del-task="${t.id}">حذف</button>
+        </div>`).join("") : `<div class="empty">لا توجد مهام بعد.</div>`;
 
-      notesList.innerHTML = state.notes.length === 0
-        ? `<div class="empty">لا توجد ملاحظات بعد.</div>`
-        : state.notes.map((n) => `
-          <div class="item">
-            <div class="item-main" style="flex-direction:column; gap:2px;">
-              <div class="item-text">${escapeHtml(n.text)}</div>
-              <div class="item-date">${escapeHtml(n.createdAt || "")}</div>
-            </div>
-            <button type="button" class="icon-btn" data-del-note="${n.id}">حذف</button>
-          </div>`).join("");
+      $("notesList").innerHTML = state.notes.length ? state.notes.map((n) => `
+        <div class="item">
+          <div class="item-main" style="flex-direction:column;">
+            <div class="item-text">${esc(n.text)}</div>
+            <div class="item-meta">${esc(n.createdAt || "")}</div>
+          </div>
+          <button type="button" class="icon-btn" data-del-note="${n.id}">حذف</button>
+        </div>`).join("") : `<div class="empty">لا توجد ملاحظات بعد.</div>`;
+
+      renderUsersList();
     }
 
-    async function ensureAnonymousUser() {
+    function renderUsersList() {
+      const gFilter = $("genderFilter").value;
+      const cFilter = $("countryFilter").value.trim().toLowerCase();
+      const list = allUsers.filter((u) => {
+        if (!currentUser || u.uid === currentUser.uid) return false;
+        if (state.blocked.includes(u.uid)) return false;
+        if (gFilter !== "all" && u.gender !== gFilter) return false;
+        if (cFilter && !(u.country || "").toLowerCase().includes(cFilter)) return false;
+        return true;
+      });
+      $("usersList").innerHTML = list.length ? list.map((u) => `
+        <div class="item">
+          <div class="item-main" style="flex-direction:column;">
+            <div class="item-text"><strong>${esc(u.name || "مستخدم")}</strong> <span class="badge">${esc(u.country || "عالمي")}</span><span class="badge">${esc(u.lang || "")}</span></div>
+            <div class="item-meta">${esc(u.interests || "بدون اهتمامات محددة")}</div>
+          </div>
+          <div class="row">
+            <button type="button" class="btn secondary sm" data-dm-uid="${u.uid}" data-dm-name="${esc(u.name || "مستخدم")}">خاص</button>
+            <button type="button" class="btn ok sm" data-call-uid="${u.uid}" data-call-name="${esc(u.name || "مستخدم")}">فيديو</button>
+          </div>
+        </div>`).join("") : `<div class="empty">لا يوجد أعضاء مطابقون حالياً.</div>`;
+    }
+
+    async function ensureAuth() {
       if (auth.currentUser) return auth.currentUser;
-      const credential = await signInAnonymously(auth);
-      return credential.user;
+      const cred = await signInAnonymously(auth);
+      return cred.user;
     }
 
-    async function syncToCloud(showProfileMessage = false) {
+    async function syncProfile(showMsg = false) {
       saveLocal();
       render();
       setSyncUI("جاري الحفظ...");
       try {
-        const user = currentUser || (await ensureAnonymousUser());
+        const user = currentUser || (await ensureAuth());
         currentUser = user;
-        await setDoc(doc(db, COLLECTION_NAME, user.uid), {
-          name: state.name, interests: state.interests, tasks: state.tasks, notes: state.notes,
-          updatedAt: serverTimestamp()
+        await setDoc(doc(db, "users", user.uid), {
+          uid: user.uid,
+          name: state.name, gender: state.gender, age: state.age,
+          country: state.country, lang: state.lang, interests: state.interests,
+          tasks: state.tasks, notes: state.notes, blocked: state.blocked,
+          online: true, updatedAt: serverTimestamp()
         }, { merge: true });
         setSyncUI("متزامن ✓", "ok");
-        if (showProfileMessage) setStatus("تم الحفظ في المحلي والسحابي 💜", "ok");
+        if (showMsg) setStatus("تم حفظ بطاقة التعارف ومزامنتها ✓", "ok");
       } catch (err) {
         setSyncUI("محلي فقط", "warn");
-        if (showProfileMessage) setStatus(`تم الحفظ في المتصفح، وتعذر الحفظ في السحابي.\nالسبب: ${err.code || err.message || err}`, "warn");
+        if (showMsg) setStatus(`تعذر الحفظ السحابي: ${err.code || err.message}`, "warn");
       }
     }
 
-    // المهام
-    taskForm.addEventListener("submit", async (e) => {
+    $("profileForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const text = taskInput.value.trim();
+      state.name = $("nameInput").value.trim();
+      state.gender = $("genderInput").value;
+      state.age = $("ageInput").value.trim();
+      state.country = $("countryInput").value.trim();
+      state.lang = $("langInput").value.trim() || "العربية";
+      state.interests = $("interestsInput").value.trim();
+      await syncProfile(true);
+    });
+
+    $("taskForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = $("taskInput").value.trim();
       if (!text) return;
       state.tasks.unshift({ id: String(Date.now()), text, done: false });
-      taskInput.value = "";
-      await syncToCloud(false);
+      $("taskInput").value = "";
+      await syncProfile(false);
     });
-    tasksList.addEventListener("click", async (e) => {
-      const toggleId = e.target.closest("[data-toggle-task]")?.dataset.toggleTask;
-      const delId = e.target.closest("[data-del-task]")?.dataset.delTask;
-      if (toggleId) {
-        state.tasks = state.tasks.map((t) => (t.id === toggleId ? { ...t, done: !t.done } : t));
-        await syncToCloud(false);
-      } else if (delId) {
-        state.tasks = state.tasks.filter((t) => t.id !== delId);
-        await syncToCloud(false);
-      }
+    $("tasksList").addEventListener("click", async (e) => {
+      const tId = e.target.closest("[data-toggle-task]")?.dataset.toggleTask;
+      const dId = e.target.closest("[data-del-task]")?.dataset.delTask;
+      if (tId) state.tasks = state.tasks.map((t) => (t.id === tId ? { ...t, done: !t.done } : t));
+      if (dId) state.tasks = state.tasks.filter((t) => t.id !== dId);
+      if (tId || dId) await syncProfile(false);
     });
-
-    // الملاحظات
-    noteForm.addEventListener("submit", async (e) => {
+    $("noteForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const text = noteInput.value.trim();
+      const text = $("noteInput").value.trim();
       if (!text) return;
-      const dateStr = new Date().toLocaleString("ar-YE", { dateStyle: "medium", timeStyle: "short" });
-      state.notes.unshift({ id: String(Date.now()), text, createdAt: dateStr });
-      noteInput.value = "";
-      await syncToCloud(false);
+      state.notes.unshift({ id: String(Date.now()), text, createdAt: new Date().toLocaleString("ar-YE", { dateStyle: "medium", timeStyle: "short" }) });
+      $("noteInput").value = "";
+      await syncProfile(false);
     });
-    notesList.addEventListener("click", async (e) => {
-      const delId = e.target.closest("[data-del-note]")?.dataset.delNote;
-      if (delId) {
-        state.notes = state.notes.filter((n) => n.id !== delId);
-        await syncToCloud(false);
-      }
+    $("notesList").addEventListener("click", async (e) => {
+      const dId = e.target.closest("[data-del-note]")?.dataset.delNote;
+      if (dId) { state.notes = state.notes.filter((n) => n.id !== dId); await syncProfile(false); }
     });
 
-    // الملف الشخصي
-    profileForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      saveProfileBtn.disabled = true;
-      state.name = nameInput.value.trim();
-      state.interests = interestsInput.value.trim();
-      await syncToCloud(true);
-      saveProfileBtn.disabled = false;
-    });
+    $("genderFilter").addEventListener("change", renderUsersList);
+    $("countryFilter").addEventListener("input", renderUsersList);
 
-    // --- الدردشة، الصور، الصوت، الفيديو ---
-    function listenToRoom(roomId) {
-      if (unsubscribeChat) { unsubscribeChat(); unsubscribeChat = null; }
-      currentRoom = roomId.trim().replace(/[^a-zA-Z0-9_-]/g, "") || "rafiq-1";
-      roomInput.value = currentRoom;
-      chatBox.innerHTML = `<div class="empty">جاري تحميل رسائل الغرفة (${escapeHtml(currentRoom)})...</div>`;
-      setChatStatus("");
+    // --- الرسائل الخاصة (DM) ---
+    async function openDm(peerUid, peerName) {
+      if (!currentUser || peerUid === currentUser.uid) return;
+      activeChatPeer = { uid: peerUid, name: peerName };
+      activeChatId = chatIdFor(currentUser.uid, peerUid);
+      $("dmThreadCard").style.display = "block";
+      $("dmPeerName").textContent = peerName;
+      switchPage("dm");
 
-      const q = query(
-        collection(db, "rooms", currentRoom, "messages"),
-        orderBy("createdAt", "asc"),
-        limit(50)
-      );
+      await setDoc(doc(db, "users", currentUser.uid, "chats", activeChatId), {
+        chatId: activeChatId, peerUid, peerName, updatedAt: serverTimestamp()
+      }, { merge: true });
+      await setDoc(doc(db, "users", peerUid, "chats", activeChatId), {
+        chatId: activeChatId, peerUid: currentUser.uid, peerName: state.name || "مستخدم", updatedAt: serverTimestamp()
+      }, { merge: true });
 
-      unsubscribeChat = onSnapshot(q, (snap) => {
-        if (snap.empty) {
-          chatBox.innerHTML = `<div class="empty">لا توجد رسائل في هذه الغرفة بعد. ابدأ المحادثة!</div>`;
-          return;
-        }
-        chatBox.innerHTML = snap.docs.map((d) => {
-          const m = d.data();
-          const mine = currentUser && m.senderId === currentUser.uid;
-          let content = "";
-          if (m.type === "image" && m.data) {
-            content = `<img src="${m.data}" alt="صورة" />`;
-          } else if (m.type === "audio" && m.data) {
-            content = `<audio controls src="${m.data}"></audio>`;
-          } else {
-            content = `<div>${escapeHtml(m.text)}</div>`;
-          }
+      if (unsubDm) unsubDm();
+      const q = query(collection(db, "directChats", activeChatId, "messages"), orderBy("createdAt", "asc"), limit(60));
+      unsubDm = onSnapshot(q, async (snap) => {
+        const msgs = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        $("dmBox").innerHTML = msgs.length ? msgs.map((m) => {
+          const mine = m.senderId === currentUser.uid;
+          let body = `<div>${esc(m.text)}</div>`;
+          if (m.type === "image" && m.data) body = `<img src="${m.data}" alt="صورة" />`;
+          if (m.type === "audio" && m.data) body = `<audio controls src="${m.data}"></audio>`;
           return `<div class="msg ${mine ? "mine" : ""}">
-            <div class="msg-meta">${escapeHtml(m.senderName || "مستخدم")}</div>
-            ${content}
+            <div class="msg-meta">${esc(m.senderName || "")} ${mine ? (m.read ? "✓✓" : "✓") : ""}</div>
+            ${body}
           </div>`;
-        }).join("");
-        chatBox.scrollTop = chatBox.scrollHeight;
-      }, (err) => {
-        chatBox.innerHTML = `<div class="empty">تعذر تحميل الدردشة.</div>`;
-        setChatStatus(`تأكد من السماح بقراءة/كتابة مجموعة rooms في قواعد Firestore.\nالسبب: ${err.code || err.message}`, "warn");
+        }).join("") : `<div class="empty">ابدأ المحادثة الخاصة الآن.</div>`;
+        $("dmBox").scrollTop = $("dmBox").scrollHeight;
+
+        for (const d of snap.docs) {
+          const m = d.data();
+          if (m.senderId !== currentUser.uid && !m.read) {
+            updateDoc(d.ref, { read: true }).catch(() => {});
+          }
+        }
+      });
+
+      onSnapshot(doc(db, "directChats", activeChatId), (snap) => {
+        const data = snap.data() || {};
+        const typingPeer = data.typing?.[peerUid];
+        $("dmTypingIndicator").textContent = typingPeer ? `${peerName} يكتب الآن...` : "";
       });
     }
 
-    async function sendMessage(payload) {
-      try {
-        const user = currentUser || (await ensureAnonymousUser());
-        currentUser = user;
-        await addDoc(collection(db, "rooms", currentRoom, "messages"), {
-          senderId: user.uid,
-          senderName: state.name || "ضيف",
-          createdAt: serverTimestamp(),
-          ...payload
-        });
-        setChatStatus("");
-      } catch (err) {
-        setChatStatus(`تعذر إرسال الرسالة.\nالسبب: ${err.code || err.message}`, "warn");
-      }
+    $("usersList").addEventListener("click", (e) => {
+      const dmBtn = e.target.closest("[data-dm-uid]");
+      const callBtn = e.target.closest("[data-call-uid]");
+      if (dmBtn) openDm(dmBtn.dataset.dmUid, dmBtn.dataset.dmName);
+      if (callBtn) startCall(callBtn.dataset.callUid, callBtn.dataset.callName);
+    });
+
+    let typingTimeout = null;
+    $("dmInput").addEventListener("input", async () => {
+      if (!activeChatId || !currentUser) return;
+      await setDoc(doc(db, "directChats", activeChatId), { typing: { [currentUser.uid]: true } }, { merge: true }).catch(() => {});
+      clearTimeout(typingTimeout);
+      typingTimeout = setTimeout(() => {
+        setDoc(doc(db, "directChats", activeChatId), { typing: { [currentUser.uid]: false } }, { merge: true }).catch(() => {});
+      }, 1500);
+    });
+
+    async function sendDm(payload) {
+      if (!activeChatId || !currentUser) return;
+      await addDoc(collection(db, "directChats", activeChatId, "messages"), {
+        senderId: currentUser.uid, senderName: state.name || "مستخدم", read: false, createdAt: serverTimestamp(), ...payload
+      });
+      await setDoc(doc(db, "users", currentUser.uid, "chats", activeChatId), {
+        lastMessage: payload.type === "text" ? payload.text : (payload.type === "image" ? "📷 صورة" : "🎤 رسالة صوتية"),
+        updatedAt: serverTimestamp()
+      }, { merge: true });
     }
 
-    joinRoomBtn.addEventListener("click", () => {
-      if (videoWrap.classList.contains("open")) {
-        videoWrap.classList.remove("open");
-        videoFrame.src = "";
-        videoToggleBtn.textContent = "🎥 اتصال فيديو";
-      }
-      listenToRoom(roomInput.value);
-    });
-
-    chatForm.addEventListener("submit", async (e) => {
+    $("dmForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const text = chatInput.value.trim();
+      const text = $("dmInput").value.trim();
       if (!text) return;
-      chatInput.value = "";
-      await sendMessage({ type: "text", text });
+      $("dmInput").value = "";
+      await sendDm({ type: "text", text });
     });
 
-    // مكالمة فيديو (Jitsi Meet)
-    videoToggleBtn.addEventListener("click", () => {
-      if (videoWrap.classList.contains("open")) {
-        videoWrap.classList.remove("open");
-        videoFrame.src = "";
-        videoToggleBtn.textContent = "🎥 اتصال فيديو";
-      } else {
-        const safeRoom = `rafiq-room-${currentRoom}`;
-        videoFrame.src = `https://meet.jit.si/${encodeURIComponent(safeRoom)}#config.prejoinPageEnabled=false`;
-        videoWrap.classList.add("open");
-        videoToggleBtn.textContent = "✖️ إنهاء الفيديو";
-      }
-    });
-
-    // إرسال صورة (مع ضغط تلقائي)
-    imageBtn.addEventListener("click", () => imageFileInput.click());
-    imageFileInput.addEventListener("change", async (e) => {
+    $("dmImgBtn").addEventListener("click", () => $("dmImgInput").click());
+    $("dmImgInput").addEventListener("change", (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-      setChatStatus("جاري تجهيز الصورة وإرسالها...", "ok");
       const reader = new FileReader();
       reader.onload = () => {
         const img = new Image();
         img.onload = async () => {
-          const maxW = 720;
-          const scale = Math.min(1, maxW / img.width);
+          const scale = Math.min(1, 720 / img.width);
           const canvas = document.createElement("canvas");
           canvas.width = Math.round(img.width * scale);
           canvas.height = Math.round(img.height * scale);
           canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-          const dataUrl = canvas.toDataURL("image/jpeg", 0.65);
-          await sendMessage({ type: "image", data: dataUrl });
+          await sendDm({ type: "image", data: canvas.toDataURL("image/jpeg", 0.65) });
         };
         img.src = reader.result;
       };
       reader.readAsDataURL(file);
-      imageFileInput.value = "";
+      e.target.value = "";
     });
 
-    // تسجيل وإرسال رسالة صوتية
-    recordBtn.addEventListener("click", async () => {
-      if (isRecording && mediaRecorder) {
-        mediaRecorder.stop();
-        return;
-      }
+    $("dmRecBtn").addEventListener("click", async () => {
+      if (isRecording && mediaRecorder) { mediaRecorder.stop(); return; }
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
         audioChunks = [];
@@ -584,31 +645,172 @@
         mediaRecorder.ondataavailable = (ev) => { if (ev.data.size > 0) audioChunks.push(ev.data); };
         mediaRecorder.onstop = async () => {
           isRecording = false;
-          recordBtn.textContent = "🎤 تسجيل صوتي";
-          recordBtn.className = "btn secondary";
+          $("dmRecBtn").textContent = "🎤 صوت";
           stream.getTracks().forEach((t) => t.stop());
           const blob = new Blob(audioChunks, { type: "audio/webm" });
           const reader = new FileReader();
           reader.onloadend = async () => {
-            if (String(reader.result).length > 900000) {
-              setChatStatus("التسجيل طويل جداً. اجعل الرسالة الصوتية أقصر (أقل من ~30 ثانية).", "warn");
-              return;
-            }
-            await sendMessage({ type: "audio", data: reader.result });
+            if (String(reader.result).length < 900000) await sendDm({ type: "audio", data: reader.result });
           };
           reader.readAsDataURL(blob);
         };
         mediaRecorder.start();
         isRecording = true;
-        recordBtn.textContent = "⏹ إيقاف وإرسال";
-        recordBtn.className = "btn danger";
-        setChatStatus("جاري التسجيل... اضغط إيقاف عند الانتهاء.", "ok");
-      } catch (err) {
-        setChatStatus("تعذر الوصول للميكروفون. اسمح للمتصفح باستخدام الميكروفون.", "warn");
+        $("dmRecBtn").textContent = "⏹ إيقاف";
+      } catch {}
+    });
+
+    $("dmVideoBtn").addEventListener("click", () => {
+      if (activeChatPeer) startCall(activeChatPeer.uid, activeChatPeer.name);
+    });
+
+    $("dmBlockBtn").addEventListener("click", async () => {
+      if (!activeChatPeer) return;
+      if (!state.blocked.includes(activeChatPeer.uid)) state.blocked.push(activeChatPeer.uid);
+      $("dmThreadCard").style.display = "none";
+      await syncProfile(false);
+    });
+
+    // --- مكالمات الفيديو 1-on-1 ---
+    function startTimer() {
+      clearInterval(callTimerInterval);
+      callSeconds = 0;
+      callTimerInterval = setInterval(() => {
+        callSeconds++;
+        const m = String(Math.floor(callSeconds / 60)).padStart(2, "0");
+        const s = String(callSeconds % 60).padStart(2, "0");
+        $("callTimer").textContent = `${m}:${s}`;
+      }, 1000);
+    }
+
+    function openCallRoom(roomName) {
+      $("incomingActions").style.display = "none";
+      $("callStatusText").textContent = "متصل وجهاً لوجه";
+      $("callFrame").style.display = "block";
+      $("callFrame").src = `https://meet.jit.si/${encodeURIComponent(roomName)}#config.prejoinPageEnabled=false`;
+      startTimer();
+    }
+
+    function closeCallModal() {
+      clearInterval(callTimerInterval);
+      if (unsubActiveCall) { unsubActiveCall(); unsubActiveCall = null; }
+      $("callModal").classList.remove("open");
+      $("callFrame").src = "";
+      $("callFrame").style.display = "none";
+      currentCallId = null;
+    }
+
+    async function startCall(calleeUid, calleeName) {
+      if (!currentUser || state.blocked.includes(calleeUid)) return;
+      const roomName = `rafiq-1on1-${[currentUser.uid, calleeUid].sort().join("-")}-${Date.now()}`;
+      const ref = await addDoc(collection(db, "calls"), {
+        callerUid: currentUser.uid, callerName: state.name || "مستخدم",
+        calleeUid, calleeName, roomName, status: "ringing", createdAt: serverTimestamp()
+      });
+      currentCallId = ref.id;
+      $("callTitle").textContent = `اتصال مع ${calleeName}`;
+      $("callStatusText").textContent = "جاري الرنين...";
+      $("incomingActions").style.display = "none";
+      $("callModal").classList.add("open");
+      watchCall(ref.id);
+    }
+
+    function watchCall(callId) {
+      if (unsubActiveCall) unsubActiveCall();
+      unsubActiveCall = onSnapshot(doc(db, "calls", callId), (snap) => {
+        const c = snap.data();
+        if (!c) return;
+        if (c.status === "accepted") openCallRoom(c.roomName);
+        if (c.status === "declined" || c.status === "ended") closeCallModal();
+      });
+    }
+
+    $("acceptCallBtn").addEventListener("click", async () => {
+      if (!currentCallId) return;
+      await updateDoc(doc(db, "calls", currentCallId), { status: "accepted" });
+    });
+    $("rejectCallBtn").addEventListener("click", async () => {
+      if (!currentCallId) return;
+      await updateDoc(doc(db, "calls", currentCallId), { status: "declined" });
+      closeCallModal();
+    });
+    $("endCallBtn").addEventListener("click", async () => {
+      if (currentCallId) await updateDoc(doc(db, "calls", currentCallId), { status: "ended" }).catch(() => {});
+      closeCallModal();
+    });
+    $("nextIceBtn").addEventListener("click", () => {
+      $("icebreakerBox").textContent = "سؤال تعارف: " + ICEBREAKERS[Math.floor(Math.random() * ICEBREAKERS.length)];
+    });
+
+    // --- البث المباشر (Live) ---
+    $("toggleLiveBtn").addEventListener("click", async () => {
+      if (!currentUser) return;
+      if (!isHostingLive) {
+        const title = $("liveTitleInput").value.trim() || `لايف ${state.name || "مستخدم"}`;
+        await setDoc(doc(db, "lives", currentUser.uid), {
+          hostUid: currentUser.uid, hostName: state.name || "مستخدم",
+          title, roomName: `rafiq-live-${currentUser.uid}`, isLive: true, updatedAt: serverTimestamp()
+        });
+        isHostingLive = true;
+        $("toggleLiveBtn").textContent = "⏹ إنهاء اللايف";
+        $("toggleLiveBtn").className = "btn danger sm";
+      } else {
+        await setDoc(doc(db, "lives", currentUser.uid), { isLive: false }, { merge: true });
+        isHostingLive = false;
+        $("toggleLiveBtn").textContent = "🔴 بدء لايف";
+        $("toggleLiveBtn").className = "btn ok sm";
       }
     });
 
-    // التحميل الأولي
+    function openLive(live) {
+      currentLiveHostUid = live.hostUid;
+      $("liveModalTitle").textContent = `${live.title} — ${live.hostName}`;
+      $("liveFrame").src = `https://meet.jit.si/${encodeURIComponent(live.roomName)}#config.prejoinPageEnabled=false`;
+      $("guestStatusText").textContent = "";
+      $("liveModal").classList.add("open");
+
+      if (unsubLiveComments) unsubLiveComments();
+      const q = query(collection(db, "lives", live.hostUid, "comments"), orderBy("createdAt", "asc"), limit(50));
+      unsubLiveComments = onSnapshot(q, (snap) => {
+        $("liveCommentsBox").innerHTML = snap.docs.map((d) => {
+          const c = d.data();
+          return `<div class="msg"><div class="msg-meta">${esc(c.senderName)}</div><div>${esc(c.text)}</div></div>`;
+        }).join("");
+        $("liveCommentsBox").scrollTop = $("liveCommentsBox").scrollHeight;
+      });
+    }
+
+    $("livesList").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-join-live]");
+      if (!btn) return;
+      openLive({ hostUid: btn.dataset.joinLive, title: btn.dataset.title, hostName: btn.dataset.host, roomName: btn.dataset.room });
+    });
+
+    $("liveCommentForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = $("liveCommentInput").value.trim();
+      if (!text || !currentLiveHostUid || !currentUser) return;
+      $("liveCommentInput").value = "";
+      await addDoc(collection(db, "lives", currentLiveHostUid, "comments"), {
+        senderId: currentUser.uid, senderName: state.name || "مشاهد", text, createdAt: serverTimestamp()
+      });
+    });
+
+    $("requestGuestBtn").addEventListener("click", async () => {
+      if (!currentLiveHostUid || !currentUser) return;
+      await addDoc(collection(db, "lives", currentLiveHostUid, "guestRequests"), {
+        uid: currentUser.uid, name: state.name || "مشاهد", createdAt: serverTimestamp()
+      });
+      $("guestStatusText").textContent = "تم إرسال طلب الصعود للمضيف ✓";
+    });
+
+    $("closeLiveModalBtn").addEventListener("click", () => {
+      if (unsubLiveComments) { unsubLiveComments(); unsubLiveComments = null; }
+      $("liveFrame").src = "";
+      $("liveModal").classList.remove("open");
+    });
+
+    // --- المستمعات العامة ---
     loadLocal();
     render();
 
@@ -616,33 +818,62 @@
       if (!user) return;
       currentUser = user;
       try {
-        const snap = await getDoc(doc(db, COLLECTION_NAME, user.uid));
-        if (snap.exists()) {
-          const data = snap.data();
-          state = {
-            name: typeof data.name === "string" ? data.name : state.name,
-            interests: typeof data.interests === "string" ? data.interests : state.interests,
-            tasks: Array.isArray(data.tasks) ? data.tasks : state.tasks,
-            notes: Array.isArray(data.notes) ? data.notes : state.notes
-          };
-          saveLocal();
-          render();
-          setSyncUI("متزامن ✓", "ok");
-          setStatus("تمت المزامنة مع السحابة بنجاح.", "ok");
-        } else {
-          setSyncUI("جاهز ✓", "ok");
-          setStatus("جاهز للحفظ المحلي والسحابي.", "ok");
-        }
+        const snap = await getDoc(doc(db, "users", user.uid));
+        if (snap.exists()) state = { ...state, ...snap.data() };
+        await syncProfile(false);
+        setStatus("متصل ومزامن ✓", "ok");
       } catch (err) {
         setSyncUI("محلي فقط", "warn");
-        setStatus(`تم تحميل النسخة المحلية، وتعذر جلب البيانات من السحابة.\nالسبب: ${err.code || err.message || err}`, "warn");
+        setStatus(`تعذر المزامنة: ${err.code || err.message}`, "warn");
       }
+
+      onSnapshot(collection(db, "users"), (snap) => {
+        allUsers = snap.docs.map((d) => ({ uid: d.id, ...d.data() }));
+        renderUsersList();
+      });
+
+      onSnapshot(collection(db, "lives"), (snap) => {
+        const activeLives = snap.docs.map((d) => d.data()).filter((l) => l.isLive);
+        $("livesList").innerHTML = activeLives.length ? activeLives.map((l) => `
+          <div class="item">
+            <div><span class="badge live">LIVE</span><strong>${esc(l.title)}</strong><div class="item-meta">المضيف: ${esc(l.hostName)}</div></div>
+            <button type="button" class="btn ok sm" data-join-live="${l.hostUid}" data-title="${esc(l.title)}" data-host="${esc(l.hostName)}" data-room="${esc(l.roomName)}">دخول</button>
+          </div>`).join("") : `<div class="empty">لا يوجد بث مباشر الآن.</div>`;
+      });
+
+      if (unsubInbox) unsubInbox();
+      unsubInbox = onSnapshot(collection(db, "users", user.uid, "chats"), (snap) => {
+        const chats = snap.docs.map((d) => d.data()).filter((c) => !state.blocked.includes(c.peerUid));
+        $("inboxList").innerHTML = chats.length ? chats.map((c) => `
+          <div class="item">
+            <div><strong>${esc(c.peerName || "مستخدم")}</strong><div class="item-meta">${esc(c.lastMessage || "افتح المحادثة")}</div></div>
+            <button type="button" class="btn secondary sm" data-dm-uid="${c.peerUid}" data-dm-name="${esc(c.peerName || "مستخدم")}">فتح</button>
+          </div>`).join("") : `<div class="empty">لا توجد محادثات خاصة بعد.</div>`;
+      });
+      $("inboxList").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-dm-uid]");
+        if (btn) openDm(btn.dataset.dmUid, btn.dataset.dmName);
+      });
+
+      if (unsubIncomingCall) unsubIncomingCall();
+      unsubIncomingCall = onSnapshot(collection(db, "calls"), (snap) => {
+        snap.docChanges().forEach((ch) => {
+          if (ch.type !== "added") return;
+          const c = ch.doc.data();
+          if (c.calleeUid === user.uid && c.status === "ringing" && !state.blocked.includes(c.callerUid)) {
+            currentCallId = ch.doc.id;
+            $("callTitle").textContent = `مكالمة واردة من ${c.callerName}`;
+            $("callStatusText").textContent = "يرن الآن...";
+            $("incomingActions").style.display = "flex";
+            $("callFrame").style.display = "none";
+            $("callModal").classList.add("open");
+            watchCall(ch.doc.id);
+          }
+        });
+      });
     });
 
-    try { await ensureAnonymousUser(); } catch (err) {
-      setSyncUI("غير متصل", "warn");
-      setStatus(`تعذر تسجيل الدخول المجهول.\nالسبب: ${err.code || err.message || err}`, "warn");
-    }
+    ensureAuth().catch(() => setSyncUI("غير متصل", "warn"));
   </script>
 </body>
 </html>
